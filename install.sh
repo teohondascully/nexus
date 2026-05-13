@@ -139,7 +139,6 @@ if [ "${1:-}" = "--uninstall" ]; then
   echo ""
   echo -e "  ${CYAN}Terminal${NC}"
   echo -e "    ~/.config/ghostty/config — delete or restore backup"
-  echo -e "    ~/.config/ghostty/themes/catppuccin-mocha — delete"
   echo ""
   echo -e "  ${CYAN}Prompt${NC}"
   echo -e "    ~/.config/starship.toml — delete"

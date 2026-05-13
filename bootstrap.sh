@@ -144,7 +144,7 @@ show_audit() {
   echo ""
   echo -e "  ${BOLD}Configs${NC} ${DIM}(only written if file doesn't exist)${NC}"
   echo ""
-  echo -e "  ${CYAN}~/.config/ghostty/config${NC}      Catppuccin theme, splits, transparency"
+  echo -e "  ${CYAN}~/.config/ghostty/config${NC}      Splits, transparency"
   echo -e "  ${CYAN}~/.config/starship.toml${NC}       minimal prompt"
   echo -e "  ${CYAN}~/.config/mise/config.toml${NC}    node@24, python@3.12"
   echo -e "  ${CYAN}~/.gitconfig${NC}                  delta, rebase, rerere"
@@ -235,14 +235,11 @@ brew_install "zsh-syntax-highlighting" "colors commands green/red as you type"
 
 # Ghostty config (only write if no config exists yet)
 if [ ! -f ~/.config/ghostty/config ]; then
-  echo "  Writing Ghostty config + Catppuccin theme..."
-  mkdir -p ~/.config/ghostty/themes
-  curl -sfo ~/.config/ghostty/themes/catppuccin-mocha \
-    https://raw.githubusercontent.com/catppuccin/ghostty/main/themes/catppuccin-mocha.conf
+  echo "  Writing Ghostty config..."
+  mkdir -p ~/.config/ghostty
   cat > ~/.config/ghostty/config << 'GHOSTTY'
 font-family = JetBrains Mono
 font-size = 14
-theme = catppuccin-mocha
 window-padding-x = 8
 window-padding-y = 8
 cursor-style = block
@@ -263,7 +260,7 @@ keybind = cmd+d=new_split:right
 keybind = cmd+shift+d=new_split:down
 keybind = cmd+shift+enter=toggle_split_zoom
 GHOSTTY
-  installed "ghostty config" "catppuccin-mocha, splits, transparency"
+  installed "ghostty config" "splits, transparency"
 else
   skipped "ghostty config"
 fi
